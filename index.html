@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhoneKart — Online Mobile Store</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --badge-bg: #eff6ff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 0.9rem 1.5rem;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+
+    .search-box {
+      flex: 1;
+      max-width: 420px;
+      display: flex;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.55rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+    }
+
+    .cart-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: background 0.2s;
+    }
+
+    .cart-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    /* Hero Banner */
+    .hero {
+      max-width: 1200px;
+      margin: 1.5rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .hero-banner {
+      background: linear-gradient(120deg, #1e3a8a, #2563eb);
+      color: #fff;
+      border-radius: 16px;
+      padding: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .hero-banner h1 {
+      font-size: 1.85rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .hero-banner p {
+      color: #dbeafe;
+      max-width: 520px;
+    }
+
+    .hero-tag {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 0.5rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* Filters */
+    .controls {
+      max-width: 1200px;
+      margin: 0 auto 1.25rem;
+      padding: 0 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-btn {
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .sort-select {
+      padding: 0.48rem 0.8rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.88rem;
+    }
+
+    /* Product Grid */
+    .products-grid {
+      max-width: 1200px;
+      margin: 0 auto 3rem;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    .phone-visual {
+      height: 150px;
+      background: var(--badge-bg);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .brand-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .phone-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin: 0.15rem 0 0.4rem;
+    }
+
+    .specs {
+      list-style: none;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .specs li {
+      margin-bottom: 0.2rem;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .price {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .mrp {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .add-btn {
+      width: 100%;
+      padding: 0.6rem;
+      border: none;
+      border-radius: 8px;
+      background: var(--text);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .add-btn:hover {
+      background: var(--primary);
+    }
+
+    /* Cart Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      justify-content: flex-end;
+      z-index: 50;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer {
+      width: 100%;
+      max-width: 390px;
+      background: var(--card);
+      height: 100%;
+      padding: 1.3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.8rem;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .cart-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .drawer-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 0.8rem;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      padding: 0.75rem;
+      border: none;
+      border-radius: 8px;
+      background: var(--success);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .empty-msg {
+      text-align: center;
+      color: var(--muted);
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">PhoneKart</a>
+      <div class="search-box">
+        <input id="searchInput" type="text" placeholder="Search by model, brand, or RAM..." />
+      </div>
+      <button class="cart-btn" id="openCartBtn">
+        Cart (<span id="cartCount">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-banner">
+      <div>
+        <h1>Smartphones Built for Every Need</h1>
+        <p>Compare specs, filter by brand, and add your favourite devices to your cart with instant price calculation.</p>
+      </div>
+      <div class="hero-tag">Free Delivery Across India</div>
+    </div>
+  </section>
+
+  <section class="controls">
+    <div class="filters" id="brandFilters">
+      <button class="filter-btn active" data-brand="All">All</button>
+      <button class="filter-btn" data-brand="Apple">Apple</button>
+      <button class="filter-btn" data-brand="Samsung">Samsung</button>
+      <button class="filter-btn" data-brand="OnePlus">OnePlus</button>
+      <button class="filter-btn" data-brand="Google">Google</button>
+    </div>
+    <select class="sort-select" id="sortSelect">
+      <option value="featured">Sort: Featured</option>
+      <option value="low-high">Price: Low to High</option>
+      <option value="high-low">Price: High to Low</option>
+    </select>
+  </section>
+
+  <main class="products-grid" id="productsGrid"></main>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-backdrop" id="cartDrawer">
+    <aside class="drawer">
+      <div>
+        <div class="drawer-header">
+          <h2>Your Cart</h2>
+          <button class="close-btn" id="closeCartBtn" aria-label="Close cart">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+      </div>
+      <div class="drawer-footer">
+        <div class="total-row">
+          <span>Total</span>
+          <span id="cartTotal">₹0</span>
+        </div>
+        <button class="checkout-btn" id="checkoutBtn">Proceed to Checkout</button>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const phones = [
+      {
+        id: 1,
+        brand: "Apple",
+        name: "iPhone 16 (128 GB)",
+        price: 79900,
+        mrp: 84900,
+        emoji: "📱",
+        specs: ["6.1\" Super Retina XDR", "8 GB RAM · 128 GB", "48MP Dual Camera"]
+      },
+      {
+        id: 2,
+        brand: "Samsung",
+        name: "Galaxy S24 FE (256 GB)",
+        price: 59999,
+        mrp: 65999,
+        emoji: "📲",
+        specs: ["6.7\" AMOLED 120Hz", "8 GB RAM · 256 GB", "50MP Triple Camera"]
+      },
+      {
+        id: 3,
+        brand: "OnePlus",
+        name: "OnePlus 13R (256 GB)",
+        price: 42999,
+        mrp: 45999,
+        emoji: "📱",
+        specs: ["6.78\" LTPO Display", "12 GB RAM · 256 GB", "6000mAh Battery"]
+      },
+      {
+        id: 4,
+        brand: "Google",
+        name: "Pixel 9a (128 GB)",
+        price: 49999,
+        mrp: 52999,
+        emoji: "📲",
+        specs: ["6.3\" Actua Display", "8 GB RAM · 128 GB", "48MP AI Camera"]
+      },
+      {
+        id: 5,
+        brand: "Samsung",
+        name: "Galaxy A55 5G (128 GB)",
+        price: 36999,
+        mrp: 42999,
+        emoji: "📱",
+        specs: ["6.6\" Super AMOLED", "8 GB RAM · 128 GB", "50MP OIS Camera"]
+      },
+      {
+        id: 6,
+        brand: "OnePlus",
+        name: "Nord CE4 Lite 5G (128 GB)",
+        price: 19999,
+        mrp: 20999,
+        emoji: "📲",
+        specs: ["6.67\" 120Hz OLED", "8 GB RAM · 128 GB", "5500mAh + 80W Charge"]
+      }
+    ];
+
+    let selectedBrand = "All";
+    let searchQuery = "";
+    let sortBy = "featured";
+    let cart = [];
+
+    const formatINR = (num) => "₹" + num.toLocaleString("en-IN");
+
+    function renderProducts() {
+      const grid = document.getElementById("productsGrid");
+      let list = phones.filter((p) => {
+        const matchesBrand = selectedBrand === "All" || p.brand === selectedBrand;
+        const q = searchQuery.trim().toLowerCase();
+        const matchesSearch =
+          !q ||
+          p.name.toLowerCase().includes(q) ||
+          p.brand.toLowerCase().includes(q) ||
+          p.specs.some((s) => s.toLowerCase().includes(q));
+        return matchesBrand && matchesSearch;
+      });
+
+      if (sortBy === "low-high") list.sort((a, b) => a.price - b.price);
+      if (sortBy === "high-low") list.sort((a, b) => b.price - a.price);
+
+      if (!list.length) {
+        grid.innerHTML = `<p class="empty-msg" style="grid-column:1/-1;">No matching phones found.</p>`;
+        return;
+      }
+
+      grid.innerHTML = list
+        .map(
+          (phone) => `
+        <article class="card">
+          <div>
+            <div class="phone-visual">${phone.emoji}</div>
+            <div class="brand-label">${phone.brand}</div>
+            <h2 class="phone-title">${phone.name}</h2>
+            <ul class="specs">
+              ${phone.specs.map((spec) => `<li>• ${spec}</li>`).join("")}
+            </ul>
+          </div>
+          <div>
+            <div class="price-row">
+              <span class="price">${formatINR(phone.price)}</span>
+              <span class="mrp">${formatINR(phone.mrp)}</span>
+            </div>
+            <button class="add-btn" onclick="addToCart(${phone.id})">Add to Cart</button>
+          </div>
+        </article>
+      `
+        )
+        .join("");
+    }
+
+    function addToCart(id) {
+      const phone = phones.find((p) => p.id === id);
+      const existing = cart.find((item) => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...phone, qty: 1 });
+      }
+      updateCartUI();
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find((i) => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter((i) => i.id !== id);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const countEl = document.getElementById("cartCount");
+      const itemsEl = document.getElementById("cartItems");
+      const totalEl = document.getElementById("cartTotal");
+
+      const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      countEl.textContent = totalCount;
+      totalEl.textContent = formatINR(totalPrice);
+
+      if (!cart.length) {
+        itemsEl.innerHTML = `<p class="empty-msg">Your cart is empty.</p>`;
+        return;
+      }
+
+      itemsEl.innerHTML = cart
+        .map(
+          (item) => `
+        <div class="cart-item">
+          <div>
+            <div style="font-weight:700;font-size:0.92rem;">${item.name}</div>
+            <div style="color:var(--muted);font-size:0.84rem;">${formatINR(item.price)} each</div>
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+            <span>${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+          </div>
+        </div>
+      `
+        )
+        .join("");
+    }
+
+    // Event listeners
+    document.getElementById("brandFilters").addEventListener("click", (e) => {
+      if (!e.target.classList.contains("filter-btn")) return;
+      document.querySelectorAll(".filter-btn").forEach((btn) => btn.classList.remove("active"));
+      e.target.classList.add("active");
+      selectedBrand = e.target.dataset.brand;
+      renderProducts();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderProducts();
+    });
+
+    document.getElementById("sortSelect").addEventListener("change", (e) => {
+      sortBy = e.target.value;
+      renderProducts();
+    });
+
+    const drawer = document.getElementById("cartDrawer");
+    document.getElementById("openCartBtn").addEventListener("click", () => drawer.classList.add("open"));
+    document.getElementById("closeCartBtn").addEventListener("click", () => drawer.classList.remove("open"));
+    drawer.addEventListener("click", (e) => {
+      if (e.target === drawer) drawer.classList.remove("open");
+    });
+
+    document.getElementById("checkoutBtn").addEventListener("click", () => {
+      if (!cart.length) return alert("Add at least one phone to checkout.");
+      alert("Order placed! Total: " + document.getElementById("cartTotal").textContent);
+      cart = [];
+      updateCartUI();
+      drawer.classList.remove("open");
+    });
+
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
+</html>
