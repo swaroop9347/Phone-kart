@@ -203,14 +203,22 @@
     }
 
     .phone-visual {
-      height: 150px;
-      background: var(--badge-bg);
+      height: 195px;
+      background: #eef5ff;
       border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 3rem;
       margin-bottom: 0.9rem;
+      overflow: hidden;
+    }
+
+    .phone-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
     }
 
     .brand-label {
@@ -412,7 +420,7 @@
       <button class="filter-btn" data-brand="Google">Google</button>
             <button class="filter-btn" data-brand="Vivo">Vivo</button>
       <button class="filter-btn" data-brand="Oppo">Oppo</button>
-    
+
     </div>
     <select class="sort-select" id="sortSelect">
       <option value="featured">Sort: Featured</option>
@@ -452,6 +460,7 @@
         price: 79900,
         mrp: 84900,
         emoji: "📱",
+        image: "images/iphone-16.jpg",
         specs: ["6.1\" Super Retina XDR", "8 GB RAM · 128 GB", "48MP Dual Camera"]
       },
       {
@@ -461,6 +470,7 @@
         price: 59999,
         mrp: 65999,
         emoji: "📲",
+        image: "images/galaxy-s24-fe.jpg",
         specs: ["6.7\" AMOLED 120Hz", "8 GB RAM · 256 GB", "50MP Triple Camera"]
       },
       {
@@ -470,6 +480,7 @@
         price: 42999,
         mrp: 45999,
         emoji: "📱",
+        image: "images/oneplus-13r.jpg",
         specs: ["6.78\" LTPO Display", "12 GB RAM · 256 GB", "6000mAh Battery"]
       },
       {
@@ -479,6 +490,7 @@
         price: 49999,
         mrp: 52999,
         emoji: "📲",
+        image: "images/pixel-9a.jpg",
         specs: ["6.3\" Actua Display", "8 GB RAM · 128 GB", "48MP AI Camera"]
       },
       {
@@ -488,6 +500,7 @@
         price: 36999,
         mrp: 42999,
         emoji: "📱",
+        image: "images/galaxy-a55-5g.jpg",
         specs: ["6.6\" Super AMOLED", "8 GB RAM · 128 GB", "50MP OIS Camera"]
       },
       {
@@ -497,6 +510,7 @@
         price: 19999,
         mrp: 20999,
         emoji: "📲",
+        image: "images/nord-ce4-lite-5g.jpg",
         specs: ["6.67\" 120Hz OLED", "8 GB RAM · 128 GB", "5500mAh + 80W Charge"]
       },
             {
@@ -506,6 +520,7 @@
         price: 30999,
         mrp: 35999,
         emoji: "📱",
+        image: "images/vivo-v23-5g.jpg",
         specs: ["6.4\" Super Retina XDR", "8 GB RAM · 128 GB", "64MP  Camera"]
       },
         {
@@ -515,6 +530,7 @@
         price: 35999,
         mrp: 45999,
         emoji: "📱",
+        image: "images/oppo-reno-8t-5g.jpg",
         specs: ["6.8\" Super Retina XDR", "8 GB RAM · 128 GB", "108MP Dual Camera"]
       }
     ];
@@ -552,7 +568,7 @@
           (phone) => `
         <article class="card">
           <div>
-            <div class="phone-visual">${phone.emoji}</div>
+            <div class="phone-visual"><img src="${phone.image}" alt="${phone.name}" loading="lazy" onerror="this.parentElement.textContent='${phone.emoji}'" /></div>
             <div class="brand-label">${phone.brand}</div>
             <h2 class="phone-title">${phone.name}</h2>
             <ul class="specs">
